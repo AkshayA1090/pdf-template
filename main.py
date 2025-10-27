@@ -10,7 +10,10 @@ for index, row in df.iterrows():
     pdf.set_font('Arial','B',24)
     pdf.set_text_color(100,100,100)
     pdf.cell(w=0,h=12,txt=row['Topic'],align='L',ln=1)
-    pdf.line(x1=10, y1=21, x2=200, y2=21)
+    #pdf.line(x1=10, y1=21, x2=200, y2=21)
+    y=0
+    for y in range(20, 298, 10):
+        pdf.line(x1=10, y1=y, x2=200, y2=y)
 
     #add footer
     pdf.ln(265)
@@ -20,6 +23,9 @@ for index, row in df.iterrows():
 
     for i in range(row['Pages']-1):
         pdf.add_page()
+        y=0
+        for y in range(20,298,10):
+            pdf.line(x1=10, y1=y, x2=200, y2=y)
         # add footer
         pdf.ln(277)
         pdf.set_font('Arial', 'I', 8)
